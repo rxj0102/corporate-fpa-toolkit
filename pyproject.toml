@@ -15,7 +15,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=7.0"]
+dev = ["pytest>=7.0", "openpyxl>=3.1"]
 
 [tool.setuptools.packages.find]
 include = ["corporate_fpa_toolkit*"]

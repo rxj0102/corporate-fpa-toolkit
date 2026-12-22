@@ -2,6 +2,24 @@
 
 [![CI](https://github.com/rxj0102/corporate-fpa-toolkit/actions/workflows/ci.yml/badge.svg)](https://github.com/rxj0102/corporate-fpa-toolkit/actions/workflows/ci.yml)
 
+**Two parts.** The [Five Below model](five_below/) is an Excel valuation of a real company from its SEC filings. The rest is a Python FP&A toolkit on synthetic data.
+
+## Five Below: an Excel model from the 10-K
+
+[five_below_model.xlsx](five_below/five_below_model.xlsx) links the income statement, balance sheet and cash flow in live formulas, with five years of reported figures, a forecast to fiscal 2031, a DCF, five comparable companies and a credit view. The scenario switch is one cell. [MEMO.md](five_below/MEMO.md) is the one-page write-up.
+
+- **Ties to the filings.** Total assets, net income and the change in cash match the 10-K for every year, and fiscal 2026 lands inside company guidance.
+- **One-time items removed.** Five Below and all five peers booked tariff refunds in 2026. Leaving them in would overstate earnings and make every multiple look too low.
+- **Checked twice.** `check_model.py` rebuilds the forecast and DCF in plain Python and matches the workbook to the cent in all three scenarios. CI also checks that no forecast cell is typed in and that the memo matches the workbook.
+- **What is judgment.** Growth, margins, the equity premium and terminal assumptions are mine and are marked on the Inputs sheet. Not investment advice.
+
+```bash
+python five_below/build_workbook.py   # rebuild (needs openpyxl and LibreOffice)
+python five_below/write_memo.py       # rewrite the memo from the workbook
+```
+
+## The FP&A toolkit
+
 A from-scratch, fully synthetic Python toolkit that models a **driver-based
 budgeting, forecasting, and variance analysis workflow** for a multi-business-unit
 retail/distribution company. It was built as a portfolio project to demonstrate
@@ -10,7 +28,7 @@ finance rotational program application: driver-based budgeting, variance
 bridges, rolling forecasts, indirect-method cash flow modeling, scenario &
 sensitivity analysis, capital allocation scoring, and board-style reporting.
 
-> **⚠️ Synthetic data disclaimer.** Every number in this repository: unit
+> **⚠️ Synthetic data disclaimer.** Every number in the toolkit (everything outside `five_below/`): unit
 > volumes, prices, headcount, costs, working-capital days, capex proposals,
 > discount rates, all of it: is invented for this project. The four business
 > units are loosely modeled (for narrative flavor only) on a multi-segment
@@ -157,7 +175,7 @@ uv run pytest -q   # runs the test suite
 
 ### Runtime
 
-The test suite (73 tests) finishes in about 8 seconds on the machine above, including any data downloads it triggers.
+The test suite (81 tests) finishes in about 8 seconds on the machine above, including any data downloads it triggers.
 
 ### Citation
 
